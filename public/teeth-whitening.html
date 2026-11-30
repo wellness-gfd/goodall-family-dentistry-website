@@ -299,6 +299,7 @@ header.site.scrolled{border-color:var(--line)}
 @media (max-width:480px){.feat-grid{grid-template-columns:1fr}.feat{border-bottom:1px solid var(--line)}.feat:last-child{border-bottom:0}}
 .about-facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .about-facts div{padding:20px;border-left:1px solid var(--line)}.about-facts div:first-child{border-left:0;padding-left:0}
+.about-facts .fact-link{color:inherit;text-decoration:none}.about-facts .fact-link span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
 .about-facts b{display:block;font-family:var(--display);font-weight:400;font-size:1.8rem;color:var(--teal-800)}
 .about-facts span{font-size:.9rem;color:var(--ink-2)}
 @media (max-width:760px){.about-facts{grid-template-columns:1fr 1fr}.about-facts div{border-left:0;padding:14px 0}}
@@ -544,15 +545,15 @@ section.tight{padding:56px 0}
 .trust-line li{display:flex;align-items:center;gap:6px}.trust-line li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--teal-500);opacity:.6;margin-right:12px}
 .trust-line .stars{color:#E2A93B}
 /* review quote bar */
-.rbar{padding:26px 0}
-.rb{display:flex;align-items:center;justify-content:center;gap:22px;color:#fff;text-decoration:none;max-width:860px;margin:0 auto}
-.rb-score{font-family:var(--serif,Georgia,serif);font-size:3rem;line-height:1;font-weight:600}
-.rb-mid{display:flex;flex-direction:column;gap:4px}
-.rb-stars{color:#F2C14E;letter-spacing:3px;font-size:1.25rem;line-height:1}
-.rb-sub{font-size:.98rem;opacity:.92}
-.rb-btn{margin-left:10px;background:var(--mint);color:var(--teal-900);font-weight:700;padding:12px 20px;border-radius:999px;white-space:nowrap;transition:transform .15s}
-.rb:hover .rb-btn,.rb:focus-visible .rb-btn{transform:translateY(-1px)}
-@media (max-width:700px){.rb{flex-wrap:wrap;gap:10px 14px}.rb-score{font-size:2.4rem}.rb-btn{margin:6px 0 0;flex-basis:100%;text-align:center}.rb-mid{align-items:center;text-align:center}.rb-score{flex-basis:auto}}
+.qbar.rbar{background:transparent;color:var(--ink-2);padding:8px 0 30px}
+.trust-line a{color:inherit;text-decoration:none}.trust-line a:hover{text-decoration:underline}
+.rb{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;max-width:900px;margin:0 auto;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink-2);text-decoration:none;font-size:.95rem}
+.rb-stars{color:#E0A82E;letter-spacing:2px;font-size:1rem;line-height:1}
+.rb-score{font-weight:700;color:var(--teal-800)}
+.rb-sep{width:5px;height:5px;border-radius:50%;background:var(--teal-500);opacity:.5}
+.rb-btn{color:var(--teal-700,var(--teal-800));font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.rb:hover .rb-btn,.rb:focus-visible .rb-btn{text-decoration-thickness:2px}
+@media (max-width:700px){.rb{font-size:.9rem;gap:4px 10px}.rb-btn{flex-basis:100%;text-align:center}.rb-last{display:none}}
 .qbar{background:var(--teal-900);color:#fff;padding:30px 0 24px}
 .qbar h2{font-family:var(--sans);font-size:1.3rem;font-weight:700;letter-spacing:0;color:#fff;text-align:center;margin:0 0 18px}
 .qb-track{display:grid;gap:30px;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -765,15 +766,8 @@ section{padding:72px 0}
 <main id="main" tabindex="-1">
   <section class="phero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services">How We Can Help</a> / <a href="/cosmetic-dentistry">Cosmetic Dentistry</a> / <span aria-current="page">Teeth Whitening</span></nav>
     <div class="phero-grid"><div><span class="eyebrow">Cosmetic Dentistry</span><h1 class="svc-h1">Professional Teeth Whitening <em>in Cary, NC</em></h1><p class="lead">Brighter results than store-bought strips, with guidance from your dental team. Start with a free, complimentary whitening consultation.</p>
-      <div class="hero-ctas"><a class="btn btn-primary" id="heroBook" href="https://book.modento.io/goodall-family-dentistry-cary-nc/patient-details" target="_blank" rel="noopener">Book your free whitening consultation</a><a class="btn btn-ghost" href="tel:+19193365245">Call (919) 336-5245</a></div><ul class="trust-line"><li><span class="stars" aria-hidden="true">★</span> 4.8 on Google (350+ reviews)</li><li>Same-week appointments</li><li>New patients welcome</li></ul></div>
+      <div class="hero-ctas"><a class="btn btn-primary" id="heroBook" href="https://book.modento.io/goodall-family-dentistry-cary-nc/patient-details" target="_blank" rel="noopener">Book your free whitening consultation</a><a class="btn btn-ghost" href="tel:+19193365245">Call (919) 336-5245</a></div><ul class="trust-line"><li><a href="https://share.google/xeTVPKWaDAF3wQy8H" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★</span> 4.8 on Google (350+ reviews)</a></li><li>Same-week appointments</li><li>New patients welcome</li></ul></div>
       <div class="ph " style=""><img src="/images/smile.jpg" srcset="/images/smile-640.webp 640w, /images/smile-1280.webp 1280w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Teeth Whitening at Goodall Family Dentistry in Cary, NC" loading="eager" decoding="async" onerror="this.parentNode.classList.add('ph-missing');this.remove()" fetchpriority="high"></div></div>
-  </div></section>
-  <section class="qbar rbar " aria-labelledby="qb-teethwhitening"><div class="wrap">
-    <a class="rb" href="https://share.google/xeTVPKWaDAF3wQy8H" target="_blank" rel="noopener" data-track="reviews_click">
-      <span class="rb-score" id="qb-teethwhitening">4.8</span>
-      <span class="rb-mid"><span class="rb-stars" role="img" aria-label="4.8 out of 5 stars">★★★★★</span><span class="rb-sub">Rated 4.8 out of 5 from 350+ reviews on Google</span></span>
-      <span class="rb-btn">Read our Google reviews <span aria-hidden="true">→</span></span>
-    </a>
   </div></section>
   <section class="svc-body"><div class="wrap content"><article>
     <div class="answer"><span class="lbl">Quick answer</span><h2 class="answer-q">Is professional teeth whitening safe?</h2><p>Yes. Whitening done or supervised by a dentist is safe and controlled. We check for cavities or gum issues first and protect your gums during treatment.</p></div>
@@ -800,7 +794,11 @@ section{padding:72px 0}
   </aside></div></section>
   
   
-  <section><div class="wrap"><div class="band reveal"><h2>Ready to find your <em>dental home?</em></h2><p>New patients of all ages are welcome. Book online in minutes or give us a call — we'll take it from there.</p><div class="hero-ctas"><a class="btn btn-mint" href="https://book.modento.io/goodall-family-dentistry-cary-nc/patient-details" target="_blank" rel="noopener">Book your free whitening consultation</a><a class="btn btn-white" href="tel:+19193365245">Call (919) 336-5245</a></div><div class="checks"><span>Same-week appointments</span><span>Insurance verified for you</span><span>Monthly payment plans</span></div></div></div></section></main>
+  <section class="qbar rbar" aria-label="Google reviews"><div class="wrap">
+    <a class="rb" href="https://share.google/xeTVPKWaDAF3wQy8H" target="_blank" rel="noopener" data-track="reviews_click">
+      <span class="rb-stars" aria-hidden="true">★★★★★</span><span><span class="rb-score">4.8</span> rating</span><span class="rb-sep" aria-hidden="true"></span><span>350+ Google reviews</span><span class="rb-sep rb-last" aria-hidden="true"></span><span class="rb-btn">Read our reviews on Google</span>
+    </a>
+  </div></section><section><div class="wrap"><div class="band reveal"><h2>Ready to find your <em>dental home?</em></h2><p>New patients of all ages are welcome. Book online in minutes or give us a call — we'll take it from there.</p><div class="hero-ctas"><a class="btn btn-mint" href="https://book.modento.io/goodall-family-dentistry-cary-nc/patient-details" target="_blank" rel="noopener">Book your free whitening consultation</a><a class="btn btn-white" href="tel:+19193365245">Call (919) 336-5245</a></div><div class="checks"><span>Same-week appointments</span><span>Insurance verified for you</span><span>Monthly payment plans</span></div></div></div></section></main>
 
 <footer>
   <div class="wrap">
@@ -1289,11 +1287,9 @@ const plain=h=>String(h).replace(/<[^>]+>/g,"");
 function quoteBar(key,title="What Our Patients Say",cls=""){
   const q=QUOTES[key];
   const id="qb-"+key.replace(/[^a-z0-9]/gi,"");
-  if(!q||!q.length) return `<section class="qbar rbar ${cls}" aria-labelledby="${id}"><div class="wrap">
+  if(!q||!q.length) return `<section class="qbar rbar" aria-label="Google reviews"><div class="wrap">
     <a class="rb" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener" data-track="reviews_click">
-      <span class="rb-score" id="${id}">4.8</span>
-      <span class="rb-mid"><span class="rb-stars" role="img" aria-label="4.8 out of 5 stars">★★★★★</span><span class="rb-sub">Rated 4.8 out of 5 from 350+ reviews on Google</span></span>
-      <span class="rb-btn">Read our Google reviews <span aria-hidden="true">→</span></span>
+      <span class="rb-stars" aria-hidden="true">★★★★★</span><span><span class="rb-score">4.8</span> rating</span><span class="rb-sep" aria-hidden="true"></span><span>350+ Google reviews</span><span class="rb-sep rb-last" aria-hidden="true"></span><span class="rb-btn">Read our reviews on Google</span>
     </a>
   </div></section>`;
   return `<section class="qbar ${cls}" aria-labelledby="${id}"><div class="wrap">
@@ -1303,7 +1299,7 @@ function quoteBar(key,title="What Our Patients Say",cls=""){
     <a class="qb-link" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Read more reviews on Google →</a>
   </div></section>`;
 }
-function trustLine(){return `<ul class="trust-line"><li><span class="stars" aria-hidden="true">★</span> 4.8 on Google (350+ reviews)</li><li>Same-week appointments</li><li>New patients welcome</li></ul>`}
+function trustLine(){return `<ul class="trust-line"><li><a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★</span> 4.8 on Google (350+ reviews)</a></li><li>Same-week appointments</li><li>New patients welcome</li></ul>`}
 const bandChecks=()=>["Same-week appointments",OK.insurance&&"Insurance verified for you",FINANCE()&&"Monthly payment plans","All ages welcome"].filter(Boolean).slice(0,3);
 function bandHTML(title="Ready to find your <em>dental home?</em>",sub="New patients of all ages are welcome. Book online in minutes or give us a call — we'll take it from there.",cta="Book online"){
   return `<section><div class="wrap"><div class="band reveal"><h2>${title}</h2><p>${sub}</p><div class="hero-ctas"><a class="btn btn-mint" href="${BOOK}" target="_blank" rel="noopener">${cta}</a><a class="btn btn-white" href="${TEL}">Call ${PHONE}</a></div><div class="checks">${bandChecks().map(c=>`<span>${c}</span>`).join("")}</div></div></div></section>`;
@@ -1571,8 +1567,6 @@ PAGES.home = ()=>{
     ${[["family-dentistry","family","Family Dentistry","All ages welcome, from first teeth to grandparents."],["cosmetic-dentistry","cosmetic","Cosmetic Dentistry","Clear aligners, whitening and smile enhancements."],["jojos-jungle-room","jungle","Jo-Jo's Jungle","A fun, kid-friendly dental experience."],["new-patients","calendar","Convenient Care","Same-week appointments and easy online booking."]].map(([h,ic,t,d])=>`<a class="feat" href="#${h}"><span class="feat-ico" aria-hidden="true">${I[ic]}</span><span><b>${t}</b><span>${d}</span></span></a>`).join("")}
   </div></section>
 
-  ${quoteBar("home")}
-
   <section class="bg-white"><div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Our dental services</span><h2>One dental home.<br><em>Every generation.</em></h2></div><p class="lead">From your child’s first visit to cosmetic treatments and implants, we care for every smile in your family—all under one roof in Cary.</p></div>
     <div class="tabs" role="tablist" id="svcTabs">
@@ -1717,7 +1711,6 @@ PAGES.about = ()=>({title:"Meet Our Cary Dentists | Goodall Family Dentistry",
       <a class="btn btn-primary btn-sm" href="${BOOK}" target="_blank" rel="noopener">Book with Dr. Goodall</a>
     </div></article>
   </div></section>
-  ${quoteBar("goodall","What patients say about Dr. Goodall","qbar-doc")}
   <section id="meet-dr-booker" class="doc-sec"><div class="wrap">
     <article class="doc reveal">${photo("drBookerPortrait","Dr. Christopher Booker, dentist at Goodall Family Dentistry in Cary, NC")}<div class="doc-body">
       <div class="role">Dentist · Restorative, Cosmetic & Implant Dentistry</div><h2>Meet Dr. Christopher Booker</h2>
@@ -1726,8 +1719,7 @@ PAGES.about = ()=>({title:"Meet Our Cary Dentists | Goodall Family Dentistry",
       <a class="btn btn-primary btn-sm" href="${BOOK}" target="_blank" rel="noopener">Book with Dr. Booker</a>
     </div></article>
   </div></section>
-  ${quoteBar("booker","What patients say about Dr. Booker","qbar-doc")}
-  <section class="tight"><div class="wrap"><div class="about-facts"><div><b>7,000+</b><span>happy patients</span></div><div><b>350+</b><span>Google reviews · 4.8 rating</span></div><div><b>15+ years</b><span>serving Cary families</span></div><div><b>2 dentists</b><span>trained at UNC-Chapel Hill</span></div></div></div></section>
+  <section class="tight"><div class="wrap"><div class="about-facts"><div><b>7,000+</b><span>happy patients</span></div><div><a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener" class="fact-link"><b>350+</b><span>Google reviews · 4.8 rating</span></a></div><div><b>15+ years</b><span>serving Cary families</span></div><div><b>2 dentists</b><span>trained at UNC-Chapel Hill</span></div></div></div></section>
   <section class="tight" style="padding-top:0"><div class="wrap"><figure class="reveal docs-fig">${photo("doctorsHeart","Dr. Goodall and Dr. Booker making a heart with their hands")}<figcaption class="float-card"><b style="color:var(--teal-900)">Two dentists, one family.</b><br><span style="color:var(--ink-2)">Dr. Goodall and Dr. Booker share the same gentle, patient-first approach.</span></figcaption></figure></div></section>
   <section class="bg-white" id="meet-the-staff"><div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Meet the staff</span><h2>Meet <em>our team.</em></h2></div><p class="staff-hint" style="color:var(--ink-2);margin:0"><span class="hint-hover">Hover over a photo to see their fun side.</span><span class="hint-tap">Tap a photo to see their fun side.</span></p></div>
@@ -1777,7 +1769,6 @@ PAGES["new-patients"] = ()=>({title:"New Patients | Goodall Family Dentistry in 
       <div class="hero-ctas"><a class="btn btn-primary btn-lg" id="heroBook" href="${BOOK}" target="_blank" rel="noopener">Book Online</a><a class="btn btn-ghost btn-lg" href="${TEL}">Call ${PHONE}</a></div>${trustLine()}</div>
       ${photo("welcome","Dr. Tina Goodall welcoming new patients at the door of Suite 200 in Cary, NC","welcome-ph")}</div>
   </div></section>
-  ${quoteBar("new-patients","What new patients say")}
   <section class="tight"><div class="wrap">
     <div class="section-head"><div><span class="eyebrow">How to get started</span><h2>Three easy steps.</h2></div></div>
     <ol class="np-steps">
@@ -1813,7 +1804,7 @@ PAGES["new-patients"] = ()=>({title:"New Patients | Goodall Family Dentistry in 
   ${visitHTML("Find us on<br><em>High House Road.</em>")}
   <section><div class="wrap" style="max-width:860px"><div class="center"><span class="eyebrow">Questions</span><h2>New patient <em>FAQs</em></h2></div>${faqHTML(NP_FAQ)}
     ${callbackHTML("New patient checkup & cleaning","Prefer we call you?","Leave your number and we'll call to schedule and answer any questions.")}</div></section>
-  ${bandHTML("We can’t wait to <em>meet you.</em>","Book online in minutes, or give us a call and our front desk will find a time that works.","Book Online")}`});
+  ${quoteBar("new-patients","What new patients say")}${bandHTML("We can’t wait to <em>meet you.</em>","Book online in minutes, or give us a call and our front desk will find a time that works.","Book Online")}`});
 
 PAGES["cherry-payment-plans"] = ()=>({title:"Cherry Payment Plans | Goodall Family Dentistry, Cary NC",
   meta:"Pay for dental treatment over time with Cherry monthly payment plans at Goodall Family Dentistry in Cary, NC. Quick application, flexible monthly options.",
@@ -1843,7 +1834,6 @@ PAGES["gentle-dental-care"] = ()=>({title:"Gentle Dental Care in Cary, NC | Good
   faq:GENTLE_FAQ,
   html:`
   <section class="phero"><div class="wrap">${crumbs([["new-patients","New Patients"],[null,"Gentle Dental Care"]])}<div class="phero-grid"><div><span class="eyebrow">Gentle dental care</span><h1>Gentle Dental Care in Cary, NC — <em>you're in good hands.</em></h1><p class="lead">Nervous about the dentist? No lectures, no judgment — just gentle care at your pace.</p><div class="hero-ctas"><a class="btn btn-primary" href="${BOOK}" target="_blank" rel="noopener">Book online</a><a class="btn btn-ghost" href="${TEL}">Call ${PHONE}</a></div></div>${photo("comfortChair","A patient relaxing in the dental chair while watching a show during treatment")}</div></div></section>
-  ${quoteBar("gentle-dental-care","Nervous patients say")}
   <section><div class="wrap content"><article>
     <div class="answer"><span class="lbl">Quick answer</span><p>For anxious patients, Goodall Family Dentistry in Cary explains every step before starting, goes at your pace and lets you pause anytime${iff("amenities",", with comforts like warm blankets and movies or shows during treatment")}${iff("sedation",". Nitrous oxide and oral sedation are available")}.</p></div>
     <h2>How we make visits easier</h2><ul class="check"><li>We explain everything before we do it — and you can raise a hand to pause anytime</li><li>Unhurried appointments with check-ins along the way</li>${iff("amenities","<li>Needle-free numbing for most gum procedures</li><li>Movies and shows, warm blankets, pillows and warm facial towels</li>")}${iff("sedation","<li>Nitrous oxide and oral sedation</li>")}</ul>
@@ -1852,7 +1842,7 @@ PAGES["gentle-dental-care"] = ()=>({title:"Gentle Dental Care in Cary, NC | Good
   </article>${sideHTML()}</div></section>
   ${videoCarousel(["chairside","tour","chair"],"Meet us <em>before you come in.</em>","A friendly look at our office and team.","See for yourself")}
   ${comfortStrip()}
-  ${bandHTML("Let's take it <em>one step at a time.</em>")}`});
+  ${quoteBar("gentle-dental-care","Nervous patients say")}${bandHTML("Let's take it <em>one step at a time.</em>")}`});
 
 
 /* ---------- In-house membership plan (from "GFD Membership Plan Info", Nov 2026) ---------- */
@@ -2345,7 +2335,6 @@ function servicePage(k){
       <div class="hero-ctas">${primary}</div>${trustLine()}</div>
       ${photo(s.img,s.imgAlt||sname(k)+" at Goodall Family Dentistry in Cary, NC")}</div>
   </div></section>
-  ${quoteBar(k)}
   <section class="svc-body"><div class="wrap content"><article>
     <div class="answer"><span class="lbl">Quick answer</span><h2 class="answer-q">${s.q}</h2><p>${s.a}</p></div>
     ${s.intro?`${s.introH?`<h2>${s.introH}</h2>`:""}${s.intro.map(x=>`<p>${x}</p>`).join("")}`:""}
@@ -2364,7 +2353,7 @@ function servicePage(k){
   </article>${sideHTML(k,s)}</div></section>
   ${["family-dentistry","kids-dentist"].includes(k)?jojoGallery():""}
   ${["for-your-comfort"].includes(k)?comfortStrip():""}
-  ${bandHTML(undefined,undefined,s.cta&&s.cta!=="Call now"?s.cta:"Book online")}`};
+  ${quoteBar(k)}${bandHTML(undefined,undefined,s.cta&&s.cta!=="Call now"?s.cta:"Book online")}`};
 }
 
 /* ---------- SEO per view: title, meta, canonical, JSON-LD ---------- */
