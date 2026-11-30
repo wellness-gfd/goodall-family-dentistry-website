@@ -136,7 +136,6 @@ header.site.scrolled{border-color:var(--line)}
 .menu>li>a:hover,.menu>li>a.active{background:var(--teal-50);color:var(--teal-800)}
 .mega{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,8px);background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow);padding:22px;display:grid;grid-template-columns:repeat(3,minmax(190px,1fr));gap:6px 22px;opacity:0;visibility:hidden;transition:.2s;width:max-content}
 .menu>li:hover .mega,.menu>li:has(:focus-visible) .mega{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.menu>li.mega-off .mega{opacity:0!important;visibility:hidden!important;pointer-events:none}
 .mega h4{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-500);margin:8px 0 4px}
 .mega a{display:block;text-decoration:none;color:var(--ink);padding:5px 0;font-size:.94rem}
 .mega a:hover{color:var(--teal-800)}
@@ -502,6 +501,7 @@ footer .wordmark{color:#fff}footer .wordmark small{color:var(--mint)}
 .legal{max-width:780px}
 .ph img[src*="dr-booker-jojo"],.ph img[src*="dr-booker-toothbrush"],.ph img[src*="dr-booker-implant"],.ph img[src*="dr-goodall-portrait"]{object-position:center 12% !important}
 .ph img[src*="dr-chris-booker"]{object-position:center 4% !important}
+.ph img[src*="images/smile"]{object-position:center 4% !important} /* teeth whitening header: faces centered */
 .ph img[src*="coffee-bar"]{object-position:center 75% !important}
 .jojo-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:210px;gap:14px}
 .jojo-grid figure{margin:0;display:flex;flex-direction:column;grid-row:span 2}
@@ -2398,22 +2398,10 @@ function curKey(){const p=location.pathname.replace(/\/index\.html$/,"/").replac
 function fixLink(a){const h=a.getAttribute("href");if(h&&h[0]==="#"&&h.length>1){const p=pathFor(h.slice(1));if(p)a.setAttribute("href",p)}}
 function fixLinks(root){if(root.matches&&root.matches('a[href^="#"]'))fixLink(root);root.querySelectorAll&&root.querySelectorAll('a[href^="#"]').forEach(fixLink)}
 let firstRoute=true;
-/* After a page is chosen, close the dropdown. It stays shut until the mouse has moved off
-   that menu item and its dropdown area, so it can't pop back open under a resting mouse. */
-let megaWatch=null;
+/* After a page is chosen from the menu, drop the click focus so the dropdown simply follows the mouse:
+   it stays open while hovered and closes as soon as the mouse leaves. */
 function closeMega(){
   const ae=document.activeElement; if(ae&&ae.closest&&ae.closest("#menu")) ae.blur();
-  document.querySelectorAll("#menu>li").forEach(li=>{ if(li.querySelector(".mega")) li.classList.add("mega-off"); });
-  if(megaWatch) return;
-  megaWatch=e=>{
-    const offs=document.querySelectorAll("#menu>li.mega-off");
-    offs.forEach(li=>{
-      const inside=[li,li.querySelector(".mega")].some(el=>{const r=el.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom+4});
-      if(!inside) li.classList.remove("mega-off");
-    });
-    if(!document.querySelector("#menu>li.mega-off")){document.removeEventListener("mousemove",megaWatch);megaWatch=null;}
-  };
-  document.addEventListener("mousemove",megaWatch,{passive:true});
 }
 function route(){
   // Old "#page" links (bookmarks, shared test links) -> real addresses
