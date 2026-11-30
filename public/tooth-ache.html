@@ -544,6 +544,15 @@ section.tight{padding:56px 0}
 .trust-line li{display:flex;align-items:center;gap:6px}.trust-line li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--teal-500);opacity:.6;margin-right:12px}
 .trust-line .stars{color:#E2A93B}
 /* review quote bar */
+.rbar{padding:26px 0}
+.rb{display:flex;align-items:center;justify-content:center;gap:22px;color:#fff;text-decoration:none;max-width:860px;margin:0 auto}
+.rb-score{font-family:var(--serif,Georgia,serif);font-size:3rem;line-height:1;font-weight:600}
+.rb-mid{display:flex;flex-direction:column;gap:4px}
+.rb-stars{color:#F2C14E;letter-spacing:3px;font-size:1.25rem;line-height:1}
+.rb-sub{font-size:.98rem;opacity:.92}
+.rb-btn{margin-left:10px;background:var(--mint);color:var(--teal-900);font-weight:700;padding:12px 20px;border-radius:999px;white-space:nowrap;transition:transform .15s}
+.rb:hover .rb-btn,.rb:focus-visible .rb-btn{transform:translateY(-1px)}
+@media (max-width:700px){.rb{flex-wrap:wrap;gap:10px 14px}.rb-score{font-size:2.4rem}.rb-btn{margin:6px 0 0;flex-basis:100%;text-align:center}.rb-mid{align-items:center;text-align:center}.rb-score{flex-basis:auto}}
 .qbar{background:var(--teal-900);color:#fff;padding:30px 0 24px}
 .qbar h2{font-family:var(--sans);font-size:1.3rem;font-weight:700;letter-spacing:0;color:#fff;text-align:center;margin:0 0 18px}
 .qb-track{display:grid;gap:30px;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -759,7 +768,13 @@ section{padding:72px 0}
       <div class="hero-ctas"><a class="btn btn-primary" id="heroBook" href="https://book.modento.io/goodall-family-dentistry-cary-nc/patient-details" target="_blank" rel="noopener">Book online</a><a class="btn btn-ghost" href="tel:+19193365245">Call (919) 336-5245</a></div><ul class="trust-line"><li><span class="stars" aria-hidden="true">★</span> 4.8 on Google (350+ reviews)</li><li>Same-week appointments</li><li>New patients welcome</li></ul></div>
       <div class="ph " style=""><img src="/images/jaw-pain-woman.jpg" srcset="/images/jaw-pain-woman-640.webp 640w, /images/jaw-pain-woman-1280.webp 1280w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 600px" alt="Woman holding her cheek with tooth and jaw pain" loading="eager" decoding="async" onerror="this.parentNode.classList.add('ph-missing');this.remove()" fetchpriority="high"></div></div>
   </div></section>
-  
+  <section class="qbar rbar " aria-labelledby="qb-toothache"><div class="wrap">
+    <a class="rb" href="https://share.google/xeTVPKWaDAF3wQy8H" target="_blank" rel="noopener" data-track="reviews_click">
+      <span class="rb-score" id="qb-toothache">4.8</span>
+      <span class="rb-mid"><span class="rb-stars" role="img" aria-label="4.8 out of 5 stars">★★★★★</span><span class="rb-sub">Rated 4.8 out of 5 from 350+ reviews on Google</span></span>
+      <span class="rb-btn">Read our Google reviews <span aria-hidden="true">→</span></span>
+    </a>
+  </div></section>
   <section class="svc-body"><div class="wrap content"><article>
     <div class="answer"><span class="lbl">Quick answer</span><h2 class="answer-q">What should I do for a toothache?</h2><p>Rinse with warm salt water, floss gently to remove trapped food, and use a cold compress on the outside of your cheek. Avoid placing aspirin on the gums. Call (919) 336-5245 — we do our best to see dental emergencies the same day.</p></div>
     
@@ -896,28 +911,11 @@ const CARECREDIT_URL = null;   // CareCredit application link
 const iff=(flag,yes,no="")=>OK[flag]?yes:no;
 const FINANCE=()=>[OK.cherry&&"Cherry",OK.careCredit&&"CareCredit"].filter(Boolean).join(" and ");  /* Cherry is the primary partner */
 
-/* 3) REVIEWS — exact Google review excerpts supplied in "GFD Website Changes". Do not reword.
-      "…" marks where the excerpt was shortened in the source document. */
-const QUOTES = {
-  home:[["The atmosphere is pleasant, the doors are open, and the employees are always kind. For a dental office, that’s actually rare.","Kate L."],["They really take the time to explain what they’re doing, and make you feel comfortable. These are good people!","Tyler K."],["I’ve tried many dentists in the Cary area & this group is the best.","Jayne P."]],
-  goodall:[["She is patient, fun, and not at all pushy while providing highly skilled services. Great for the youngest and oldest of patients.","William B."],["She mixes profound talent with deep compassion and care.","Rachel G."],["…she always takes the time to explain my treatment options in a way that I can understand.","Catalin N."]],
-  booker:[["Dr. Booker was so sweet from the moment he walked in… He even called me the next morning to check on me.","Jen R."],["My wisdom teeth surgery with Dr. Booker went very smoothly, and the recovery process was easy thanks to his availability and communication.","Johnny S."]],
-  "general-dentistry":[["[Dr. Goodall] offers several treatment options without making the patient feel pressured.","Erica S."],["Any treatment plan recommended is discussed and explained to the patient’s satisfaction.","Laurie B."],["I have very sensitive teeth… This was the most caring and the least painful dental experience I have ever had.","Mackenzie V."]],
-  "cavity-fillings":[["I got some fillings today, and Kina and Dr. Booker were very attentive and kind.","Stephanie C."],["I was very scared of getting any sort of dental fillings or cleaning done based on my past experiences but feel way more relaxed after I started visiting this place.","Pratik M."]],
-  "crowns-and-bridges":[["From cleanings to crowns to cosmetic, the good Dr. has been a trusted member of me and my family’s health care team.","Matt V."]],
-  "root-canal-therapy":[["Dr Booker performed root canal and crown successfully! I was nervous, but got through it without much pain during and after.","Eddie E."],["Even root canals which I was dreading having done were much less painful than I anticipated.","Kris P."]],
-  "family-dentistry":[["Finding a dental clinic that works well for all ages isn’t easy—but Goodall Family Dentistry has been a fantastic fit for us!","Julie A."],["My whole family has been coming here since my kids were little, and now they’re off to college!… They’re never pushy and always do a great job.","Sherry A."],["Everyone in my family of 6 loves Goodall Family Dentistry… They are also awesome at working with children.","Ashley W."]],
-  "kids-dentist":[["…my children actually enjoy going to the dentist because of how kind everyone is.","Nicole M."],["My 6 year old daughter actually looks forward to her visits!","Brandi F."],["My children absolutely love Dr. Goodall and team. They’re excited to go every time.","Carrie H."]],
-  "female-dentist":[["Dr Tina Goodall is One of the most conscientious astute and sensitive dentists I have ever met.","Rachel G."],["Tina Goodall is the best dentist I have ever had, which includes many happy years at UNC Dental school.","Melanie M."]],
-  "orthodontics":[["I recently just finished my experience doing their Candid Pro program and couldn’t be more pleased with the process and my results thanks to Brian and Dr. Goodall.","Sophia V."],["I had my CandidPro done here. I couldn’t be more happy with the service.","Daniel C."]],
-  "dental-implants":[["Dr. Booker is the greatest Dentist I’ve ever met. He listens and explains everything in such a pleasant manner.","Jason S."],["Dr. Booker and the team took great care of me. I had three extractions that he was able to take out in less than 10 minutes with no pain and minimal discomfort.","Sean M."]],
-  "emergency-dentist":[["Was visiting family. Broke a tooth. Dr. Booker came in at 9:30 pm Saturday nite. Was so compassionate and caring.","Rebecca C."],["I was having pain and I contacted Goodall Family Dentistry’s office in the morning and they got me in to see Dr Goodall within a couple hours.","Michelle N."]],
-  "for-your-comfort":[["I opted for nitrous oxide for the first time, and it made the experience surprisingly enjoyable.","Hirsh L."],["Getting to watch Netflix on the ceiling was a nice touch.","Mary Ellen D."]],
-  "sleep-dentistry":[["They offer therapies you won’t find elsewhere that address and correct issues that cause sleep disorders and air pathway issues (snoring, sleep apnea).","Carolyn D."]],
-  tmj:[["She has the most gentle touch and does everything in her power to make not only me but her other patients comfortable.","Katherine E."]],
-  "new-patients":[["We did not want to go to a conglomerate practice and are thrilled we have found our Dentist in Cary!!","Richard D."],["Dr. Goodall treats patients like family. She takes a very holistic approach.","Susan G."],["…the office staff went over billing detail so everything was known before scheduling treatment.","Rick C."],["She’s out of network for me and worth every penny.","Zach B."]],
-  "gentle-dental-care":[["I have never liked dentists but since I started coming to Goodall Family Dentistry I no longer have anxiety about going.","Tyi S."],["I have a great fear of the dentist… She takes her time, is very gentle and always makes sure you are comfortable.","Kelli A."],["As much as I hate going to the dentist, you really have helped me with my anxieties!… I appreciate you listening to me.","Mary K."]]
-};
+/* 3) REVIEWS — no patient review quotes are republished on the site (HIPAA: reusing a patient's review
+      for marketing needs that patient's signed authorization). Rating bands link to Google instead.
+      To bring a quote back later, add it here ONLY for a reviewer who has signed a testimonial authorization:
+      key: [["exact quote","First L."]]  — the rating band switches back to quote cards for that page. */
+const QUOTES = {};
 const GOOGLE_REVIEWS_URL = "https://share.google/xeTVPKWaDAF3wQy8H"; /* Google Business Profile link from the GFD Website Changes doc */
 
 const BOOK = "https://book.modento.io/goodall-family-dentistry-cary-nc/patient-details";
@@ -1289,8 +1287,15 @@ function faqHTML(list){return `<div class="faq">${list.map(([q,a])=>`<details><s
 const plain=h=>String(h).replace(/<[^>]+>/g,"");
 /* Review quote bar — dark band, exact quotes as <blockquote>/<cite>; swipeable slider on phones. */
 function quoteBar(key,title="What Our Patients Say",cls=""){
-  const q=QUOTES[key]; if(!q||!q.length) return "";
+  const q=QUOTES[key];
   const id="qb-"+key.replace(/[^a-z0-9]/gi,"");
+  if(!q||!q.length) return `<section class="qbar rbar ${cls}" aria-labelledby="${id}"><div class="wrap">
+    <a class="rb" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener" data-track="reviews_click">
+      <span class="rb-score" id="${id}">4.8</span>
+      <span class="rb-mid"><span class="rb-stars" role="img" aria-label="4.8 out of 5 stars">★★★★★</span><span class="rb-sub">Rated 4.8 out of 5 from 350+ reviews on Google</span></span>
+      <span class="rb-btn">Read our Google reviews <span aria-hidden="true">→</span></span>
+    </a>
+  </div></section>`;
   return `<section class="qbar ${cls}" aria-labelledby="${id}"><div class="wrap">
     <h2 id="${id}">${title}</h2>
     <div class="qb-track n${q.length}">${q.map(([t,n])=>`<figure class="qb"><div class="qb-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote><p>“${t}”</p></blockquote><figcaption>— <cite>${n}</cite> · Google Review</figcaption></figure>`).join("")}</div>
