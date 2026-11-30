@@ -7,6 +7,9 @@
 <meta name="description" content="Snoring and sleep apnea care in Cary, NC, including custom oral appliances and QuietNite airway therapy. Coordinated with your physician.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://www.goodallfamilydentistry.com/sleep-dentistry">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Goodall Family Dentistry">
 <meta property="og:title" content="Sleep Apnea &amp; Snoring Treatment in Cary, NC | Goodall">
@@ -111,10 +114,11 @@ section{padding:84px 0}
 /* ticker */
 .ticker{background:var(--teal-900);color:#CFE6E4;font-size:.86rem;overflow:hidden;white-space:nowrap}
 .ticker-mobile{display:none;text-align:center;padding:6px 12px;font-size:.8rem;font-weight:500}
-.ticker-track{display:inline-flex;gap:38px;padding:9px 0;animation:tick 38s linear infinite}
+.ticker-track{display:inline-flex;padding:9px 0;animation:tick 65s linear infinite;will-change:transform;backface-visibility:hidden}
+.ticker-track span{padding-right:38px;flex:none}
 .ticker-track span::before{content:"✦";color:var(--mint);margin-right:12px}
-@media (max-width:700px){.ticker{font-size:.76rem}.ticker-track{padding:6px 0;gap:26px;animation-duration:70s}.ticker-track span::before{margin-right:9px}}
-@keyframes tick{to{transform:translateX(-50%)}}
+@media (max-width:700px){.ticker{font-size:.76rem}.ticker-track{padding:6px 0;animation-duration:110s}.ticker-track span{padding-right:26px}.ticker-track span::before{margin-right:9px}}
+@keyframes tick{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}*{scroll-behavior:auto!important;transition:none!important}}
 
 /* header */
@@ -131,7 +135,8 @@ header.site.scrolled{border-color:var(--line)}
 .menu>li>a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:500;font-size:.97rem}
 .menu>li>a:hover,.menu>li>a.active{background:var(--teal-50);color:var(--teal-800)}
 .mega{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,8px);background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow);padding:22px;display:grid;grid-template-columns:repeat(3,minmax(190px,1fr));gap:6px 22px;opacity:0;visibility:hidden;transition:.2s;width:max-content}
-.menu>li:hover .mega,.menu>li:focus-within .mega{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.menu>li:hover .mega,.menu>li:has(:focus-visible) .mega{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.menu>li.mega-off .mega{opacity:0!important;visibility:hidden!important;pointer-events:none}
 .mega h4{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-500);margin:8px 0 4px}
 .mega a{display:block;text-decoration:none;color:var(--ink);padding:5px 0;font-size:.94rem}
 .mega a:hover{color:var(--teal-800)}
@@ -779,7 +784,7 @@ section{padding:72px 0}
   </article><aside class="side">
     <div class="side-card cta"><h3>Book a sleep &amp; airway evaluation</h3><p style="color:#CFE3E1">Same-week appointments. New patients welcome.</p>
       <a class="btn btn-mint" style="width:100%" href="https://book.modento.io/goodall-family-dentistry-cary-nc/patient-details" target="_blank" rel="noopener">Book online</a>
-      <p style="margin:14px 0 0;font-size:.9rem;color:#CFE3E1;display:flex;align-items:center;gap:8px"><span class="open-dot "></span>Open now · until 5 PM</p></div>
+      <p style="margin:14px 0 0;font-size:.9rem;color:#CFE3E1;display:flex;align-items:center;gap:8px"><span class="open-dot closed"></span>Closed · opens tomorrow 10 AM</p></div>
     
     <div class="side-card"><h3>Insurance &amp; payment</h3><p style="font-size:.94rem;color:var(--ink-2);margin:0">In-network: Delta Dental Premier &amp; BCBS of NC. Monthly payments with Cherry and CareCredit. <a href="/new-patients#insurance">Learn more</a></p></div>
   </aside></div></section>
@@ -888,7 +893,8 @@ const OK = {               /* Confirmed by the practice Nov 7, 2026 unless noted
   sedation:true,        // Nitrous oxide and oral sedation
   sameTime:true,        // Up to 3 kids at once in Jo-Jo's Jungle; parents seen at the same time in an adult room, or back-to-back
   parking:true,         // Plenty of parking
-  freeTmjConsult:true   // Complimentary functional (TMJ) consultation
+  freeTmjConsult:true,  // Complimentary functional (TMJ) consultation
+  freeCosmeticConsult:true // Complimentary consultation for clear aligners & teeth whitening
 };
 const FORMS_URL = null;        // New patient forms link — not confirmed yet; forms are not mentioned on the site until set
 const CARECREDIT_URL = null;   // CareCredit application link
@@ -1103,30 +1109,32 @@ const SERVICES = {
   "teeth-whitening":{t:"Teeth Whitening",parent:"cosmetic-dentistry",icon:"cosmetic",img:"smile",
     h1:"Professional Teeth Whitening <em>in Cary, NC</em>",
     meta:"Professional teeth whitening in Cary, NC: in-office Zoom whitening and custom take-home trays, supervised by your dentist at Goodall Family Dentistry.",
-    lead:"Brighter results than store-bought strips, with guidance from your dental team.",
+    lead:"Brighter results than store-bought strips, with guidance from your dental team. Start with a free, complimentary whitening consultation.",
     q:"Is professional teeth whitening safe?",
     a:"Yes. Whitening done or supervised by a dentist is safe and controlled. We check for cavities or gum issues first and protect your gums during treatment.",
-    list:["In-office Zoom whitening for immediate results","Custom take-home whitening trays","Exam first to make sure you’re a good candidate","Tips to keep results longer"],
+    list:["Free, complimentary whitening consultation","In-office Zoom whitening for immediate results","Custom take-home whitening trays","Exam first to make sure you’re a good candidate","Tips to keep results longer"],
     faqs:[["How long does professional teeth whitening last?","Results typically last one to three years depending on habits like coffee, tea, wine and tobacco. Touch-up trays can keep your smile bright."],
       ["Will whitening work on crowns or fillings?","No — whitening only lightens natural tooth enamel. If you have visible crowns or fillings, we’ll plan your whitening so everything matches."],
-      ["Am I a candidate for in-office Zoom whitening?","You may be a candidate for in-office Zoom whitening, which lightens your teeth in one visit. <a href=\""+BOOK+"\" target=\"_blank\" rel=\"noopener\">Schedule your 30-minute cosmetic consultation</a> to find out."],
+      ["Am I a candidate for in-office Zoom whitening?","You may be a candidate for in-office Zoom whitening, which lightens your teeth in one visit. <a href=\""+BOOK+"\" target=\"_blank\" rel=\"noopener\">Schedule your complimentary consultation</a> to find out."],
+      ["Is the whitening consultation free?","Yes. Your teeth whitening consultation is complimentary. <a href=\""+BOOK+"\" target=\"_blank\" rel=\"noopener\">Book online</a> or call (919) 336-5245."],
       OK.specials&&["How much does teeth whitening cost?","Our patients can sample a take-home whitening tray for around $10, or buy a discounted set. We also offer custom trays and in-office Zoom whitening for immediate results."]].filter(Boolean),
-    cta:"Book a cosmetic consultation"},
+    cta:"Book your free whitening consultation",barLabel:"Book Free Consult"},
   "orthodontics":{t:"Clear Aligners",parent:"cosmetic-dentistry",icon:"mouth",img:"drBookerConsult",
     title:"Clear Aligners in Cary, NC | Invisalign, CandidPro & Spark",
     h1:"Clear Aligners <em>in Cary, NC</em>",
     meta:"Invisalign, CandidPro and Spark clear aligners in Cary, NC for teens and adults. Straighten your teeth discreetly at Goodall Family Dentistry.",
-    lead:"Straighten your teeth discreetly with Invisalign, CandidPro or Spark clear aligners.",
+    lead:"Straighten your teeth discreetly with Invisalign, CandidPro or Spark clear aligners. It starts with a free, complimentary consultation.",
     q:"Are clear aligners right for me?",
-    a:"Clear aligners can treat many cases of crowding, spacing and mild bite problems in teens and adults. A consultation and scan will show whether aligners are a good fit for your teeth.",
+    a:"Clear aligners can treat many cases of crowding, spacing and mild bite problems in teens and adults. A complimentary consultation and scan will show whether aligners are a good fit for your teeth.",
     intro:["Straighter teeth are easier to clean and can improve how your bite works — not just how your smile looks. Aligners are removable, so you can eat what you like and brush normally, and most people won’t notice you’re wearing them."],
-    list:["Invisalign, CandidPro and Spark clear aligners",OK.specials&&"Free consultation for CandidPro","Nearly invisible, removable aligners","Eat what you like — remove aligners to eat"].filter(Boolean),
+    list:["Invisalign, CandidPro and Spark clear aligners",OK.freeCosmeticConsult&&"Free, complimentary clear aligner consultation","Nearly invisible, removable aligners","Eat what you like — remove aligners to eat"].filter(Boolean),
     extra:()=>`<p><a class="link-arrow" href="https://www.goodallfamilydentistry.com/frequently-asked-questions-about-invisalign" target="_blank" rel="noopener">Read: Frequently asked questions about Invisalign</a></p>`,
     faqs:[["Which clear aligners do you offer?","We offer Invisalign, CandidPro and Spark clear aligners, and we’ll recommend the system that fits your teeth and goals."],
-      ["How long does clear aligner treatment take?","Many cases take 6 to 18 months, depending on how much movement is needed. We’ll give you a timeline at your consultation."],
+      ["How long does clear aligner treatment take?","Many cases take 6 to 18 months, depending on how much movement is needed. We’ll give you a timeline at your complimentary consultation."],
+      ["Is the clear aligner consultation free?","Yes. Your clear aligner consultation is complimentary. <a href=\""+BOOK+"\" target=\"_blank\" rel=\"noopener\">Book online</a> or call (919) 336-5245."],
       ["Am I a candidate for clear aligners?","Most teens and adults with mild to moderate crowding, spacing or bite issues are candidates. A quick exam and scan will tell us."],
       ["Does insurance cover clear aligners?","Some dental plans include orthodontic benefits that can help with aligners. Call (919) 336-5245 and we’ll help you understand your options."+(FINANCE()?` Monthly payments are available through ${FINANCE()}.`:"")]],
-    cta:"Book a clear aligner consultation"},
+    cta:"Book your free clear aligner consultation",barLabel:"Book Free Consult"},
 
   "dental-implants":{t:"Dental Implants",cat:"Implants",icon:"implant",img:"drBookerImplant",
     title:"Dental Implants in Cary, NC | Goodall Family Dentistry",
@@ -1189,10 +1197,10 @@ const SERVICES = {
   "tmj-focused-emface-in-cary-nc":{t:"TMJ & Jaw Pain Relief (EMFACE)",short:"TMJ & Jaw Pain",cat:"Advanced",icon:"jaw",img:"emfaceChair",isNew:true,
     title:"EMFACE for TMJ & Jaw Pain in Cary, NC | Goodall Family Dentistry",
     h1:"EMFACE for TMJ & Jaw Pain <em>in Cary, NC</em>",
-    meta:"FDA-cleared, needle-free EMFACE treatment for TMJ and jaw pain in Cary, NC. 4 quick sessions, no downtime. Schedule your functional consultation today.",
+    meta:"FDA-cleared, needle-free EMFACE treatment for TMJ and jaw pain in Cary, NC. 4 quick sessions, no downtime. Book your complimentary TMJ consultation today.",
     q:"What is EMFACE, and how does it help TMJ?",
     a:"EMFACE is a non-invasive, needle-free treatment that combines gentle radiofrequency warmth with muscle stimulation. It is FDA-cleared to relieve symptoms associated with muscle spasm and to treat TMJ dysfunction and associated pain. Most patients complete four 20-minute sessions with no downtime.",
-    faqs:[],cta:"Schedule your functional consultation"},
+    faqs:[],cta:"Book your free TMJ consultation"},
   "emergency-dentist":{t:"Emergency Dental Care",cat:"Emergency",icon:"alert",img:"jawPainHand",imgAlt:"Woman holding her jaw in pain — call for same-day emergency dental care in Cary, NC",
     title:"Emergency Dentist in Cary, NC | Goodall Family Dentistry",
     h1:"Emergency Dental Care <em>in Cary, NC</em>",
@@ -1312,7 +1320,7 @@ const REASONS=["New patient checkup & cleaning","Toothache / emergency","Kids' v
 function callbackHTML(reason,title){
   const urgent=/emergency/i.test(reason||""), tmj=/TMJ/.test(reason||"");
   const t=(!title||/call|question|talk/i.test(title))?(urgent?"In pain right now?":"Ready to schedule?"):title;
-  const book=`<a class="btn ${urgent?"btn-ghost":"btn-primary"}" href="${BOOK}" target="_blank" rel="noopener">${tmj?"Schedule your functional consultation":"Book online"}</a>`;
+  const book=`<a class="btn ${urgent?"btn-ghost":"btn-primary"}" href="${BOOK}" target="_blank" rel="noopener">${tmj?"Book your free TMJ consultation":"Book online"}</a>`;
   const call=`<a class="btn ${urgent?"btn-primary":"btn-ghost"}" href="${TEL}">Call ${PHONE}</a>`;
   return `<div class="callback contact-box reveal"><div><span class="eyebrow">${urgent?"Same-day help":"Schedule your visit"}</span><h3>${t}</h3><p>${urgent?"Call us first — we do our best to see dental emergencies the same day.":"Book online anytime, or call our front desk — we’re happy to answer questions about scheduling, insurance or your visit."}</p></div>
     <div class="hero-ctas">${urgent?call+book:book+call}</div></div>`;
@@ -1909,12 +1917,12 @@ const PLANS={
     opts:[["Exam & cleaning","Plaque and tartar removal, polishing and a full exam.","teeth-cleaning"],["Digital X-rays as needed","Only the images you need, reviewed with you on the screen.","general-dentistry"],["Fillings and repairs","If we find a cavity or crack, we’ll explain your options first.","cavity-fillings"]],
     detail:{"3plus":"It’s been a while? No judgment. Your first visit may take a little longer, and we’ll start with what matters most to you.","unsure":"Not sure when your last visit was? That’s okay — we’ll start fresh with a full exam."},
     expect:()=>SERVICES["general-dentistry"].expect, faqs:()=>SERVICES["general-dentistry"].faqs.slice(0,4)},
-  whiten:{label:"A brighter smile",visit:"Cosmetic consultation for teeth whitening",cta:"Book a cosmetic consultation",svc:"teeth-whitening",quote:"home",cosmetic:true,
+  whiten:{label:"A brighter smile",visit:"Complimentary teeth whitening consultation",cta:"Book your free whitening consultation",svc:"teeth-whitening",quote:"home",cosmetic:true,
     blurb:"Professional whitening — in-office Zoom for immediate results or custom take-home trays.",
     why:"Dentist-supervised whitening is safer and more even than store kits. We check your teeth and gums first, then recommend in-office Zoom whitening or custom take-home trays based on your goals and timeline.",
     opts:[["In-office Zoom whitening","Lightens your teeth in one visit.","teeth-whitening"],["Custom take-home trays","Whiten at home on your schedule.","teeth-whitening"],["Bonding or veneers","For stains whitening can’t reach, or crowns and fillings that need to match.","cosmetic-dentistry"]],
     expect:()=>CONSULT_STEPS, faqs:()=>SERVICES["teeth-whitening"].faqs.filter(Boolean).slice(0,3)},
-  align:{label:"Straighter teeth",visit:"Clear aligner consultation",cta:"Book a clear aligner consultation",svc:"orthodontics",quote:"orthodontics",cosmetic:true,
+  align:{label:"Straighter teeth",visit:"Complimentary clear aligner consultation",cta:"Book your free clear aligner consultation",svc:"orthodontics",quote:"orthodontics",cosmetic:true,
     blurb:"Invisalign, CandidPro or Spark — a quick exam and scan shows which fits your smile.",
     why:"Clear aligners can treat many cases of crowding, spacing and mild bite problems in teens and adults. We offer Invisalign, CandidPro and Spark, and a consultation with a quick scan shows which system fits your teeth and goals.",
     opts:[["Invisalign","Removable clear aligners for teens and adults.","orthodontics"],["CandidPro","Clear aligners with a streamlined treatment process.","orthodontics"],["Spark","Clear aligners designed for comfort and clarity.","orthodontics"]],
@@ -1935,7 +1943,7 @@ const PLANS={
     opts:[["Single tooth implant","An implant and custom crown — no work on neighboring teeth.","dental-implants",["one"]],["Implant-supported bridge","Two implants hold a permanent bridge for several teeth in a row.","dental-implants",["several"]],["Snap-on implant denture","A full denture that snaps securely onto 2–4 implants.","dental-implants",["arch"]],["Fixed full-arch implants","A full row of teeth permanently attached to 4–6 implants.","dental-implants",["arch"]]],
     expect:()=>[["Consultation & 3D scan","We review your health history, take a 3D scan and talk through your options."],["A written estimate","You’ll get clear costs before any treatment — no surprises."],["Your treatment plan","Implant placement, healing and your final smile, step by step."]],
     faqs:()=>SERVICES["dental-implants"].faqs.slice(0,5)},
-  tmj:{label:"Jaw pain relief",visit:"Complimentary functional (TMJ) consultation",cta:"Schedule your functional consultation",svc:"tmj-focused-emface-in-cary-nc",quote:"tmj",cosmetic:true,coverNote:"EMFACE for TMJ is usually not covered by dental insurance.",
+  tmj:{label:"Jaw pain relief",visit:"Complimentary functional (TMJ) consultation",cta:"Book your free TMJ consultation",svc:"tmj-focused-emface-in-cary-nc",quote:"tmj",cosmetic:true,coverNote:"EMFACE for TMJ is usually not covered by dental insurance.",
     blurb:"A full jaw, bite and muscle evaluation — and options like EMFACE and custom night guards.",
     why:"Jaw pain often comes from overworked muscles. At your complimentary functional consultation, Dr. Goodall evaluates your jaw joint, muscles, bite and airway, then recommends a plan — which may include EMFACE, a custom night guard or a referral.",
     opts:[["EMFACE for TMJ","FDA-cleared, needle-free treatment — four 20-minute sessions, no downtime.","tmj-focused-emface-in-cary-nc"],["Custom night guard","Protects your teeth from clenching and grinding.","tmj-focused-emface-in-cary-nc"]],
@@ -2112,17 +2120,18 @@ const TMJ_FAQ=[["Is EMFACE FDA-cleared for TMJ?","Yes. EMFACE is FDA-cleared for
   ["Is EMFACE for TMJ covered by insurance?","Usually not."+(FINANCE()?` We offer ${FINANCE()} financing to make treatment easier to fit into your budget.`:"")],
   ["Who shouldn’t have EMFACE?","People with a pacemaker or implanted electronic device, metal implants in the treatment area, pregnancy, or an active infection in the area."],
   ["What happens at a functional consultation?","Dr. Goodall reviews your symptoms and health history, then evaluates your jaw joint and muscles, bite, airway, tongue posture and breathing habits. You’ll leave with a personalized plan, which may include EMFACE, an oral appliance, laser treatment or a referral to a specialist."],
-  ["Do I need to be a current patient or have a referral?","No. Anyone can schedule a functional consultation – no referral needed."]];
+  ["Is the TMJ consultation free?","Yes. Your functional (TMJ) consultation is complimentary. Book online or call (919) 336-5245."],
+  ["Do I need to be a current patient or have a referral?","No. Anyone can schedule a complimentary functional consultation – no referral needed."]];
 PAGES["tmj-focused-emface-in-cary-nc"] = ()=>{
   const s=SERVICES["tmj-focused-emface-in-cary-nc"];
-  const B=(cls="btn-primary")=>`<a class="btn ${cls}" href="${BOOK}" target="_blank" rel="noopener">Schedule Your Functional Consultation</a>`;
+  const B=(cls="btn-primary")=>`<a class="btn ${cls}" href="${BOOK}" target="_blank" rel="noopener">Book Your Free TMJ Consultation</a>`;
   const trail=[["services","How We Can Help"],[null,"TMJ & Jaw Pain Relief"]];
-  return {title:s.title, meta:s.meta, crumbs:trail, faq:TMJ_FAQ, service:s, barLabel:"Schedule Consultation",
+  return {title:s.title, meta:s.meta, crumbs:trail, faq:TMJ_FAQ, service:s, barLabel:"Book Free Consult",
   html:`
   <section class="phero"><div class="wrap">${crumbs(trail)}
     <div class="phero-grid"><div><span class="eyebrow">Now in Cary: FDA-cleared TMJ relief</span><h1>EMFACE for TMJ & Jaw Pain <em>in Cary, NC</em></h1>
       <p class="lead">Sore jaw, clicking, or headaches from clenching? EMFACE is a non-invasive, needle-free treatment that’s FDA-cleared to relieve TMJ dysfunction and associated pain – in four quick, comfortable sessions.</p>
-      <div class="hero-ctas"><a class="btn btn-primary" id="heroBook" href="${BOOK}" target="_blank" rel="noopener">Schedule Your Functional Consultation</a><a class="btn btn-ghost" href="${TEL}">Call ${PHONE}</a></div>
+      <div class="hero-ctas"><a class="btn btn-primary" id="heroBook" href="${BOOK}" target="_blank" rel="noopener">Book Your Free TMJ Consultation</a><a class="btn btn-ghost" href="${TEL}">Call ${PHONE}</a></div>
       <ul class="trust-line"><li>✓ FDA-cleared for TMJ dysfunction & pain</li><li>✓ No needles, no surgery, no downtime</li><li>✓ Dentist-led care</li><li><span class="stars" aria-hidden="true">★</span> 4.8 on Google</li></ul></div>
       ${photo("emfaceChair","Patient relaxing during an EMFACE treatment for TMJ and jaw pain")}</div>
   </div></section>
@@ -2177,7 +2186,7 @@ PAGES["tmj-focused-emface-in-cary-nc"] = ()=>{
     <p>EMFACE for TMJ is usually not covered by dental insurance.${FINANCE()?` Flexible monthly payments are available through ${FINANCE()}.`:""}${iff("freeTmjConsult"," Your functional consultation is complimentary.")} EMFACE pricing depends on your treatment plan, so we’ll give you clear costs at your consultation.</p>${B()}
   </div></section>
   <section class="bg-white"><div class="wrap" style="max-width:860px"><h2 class="center">EMFACE & TMJ FAQs</h2>${faqHTML(TMJ_FAQ)}</div></section>
-  <section><div class="wrap"><div class="band reveal"><h2>Ready to stop living <em>with jaw pain?</em></h2><p>Find out if EMFACE is right for you. Your functional consultation includes a full jaw, bite and muscle evaluation and a clear plan – with no pressure.</p><div class="hero-ctas"><a class="btn btn-mint" href="${BOOK}" target="_blank" rel="noopener">Schedule Your Functional Consultation</a><a class="btn btn-white" href="${TEL}">Call ${PHONE}</a></div></div>
+  <section><div class="wrap"><div class="band reveal"><h2>Ready to stop living <em>with jaw pain?</em></h2><p>Find out if EMFACE is right for you. Your complimentary functional consultation includes a full jaw, bite and muscle evaluation and a clear plan – with no pressure.</p><div class="hero-ctas"><a class="btn btn-mint" href="${BOOK}" target="_blank" rel="noopener">Book Your Free TMJ Consultation</a><a class="btn btn-white" href="${TEL}">Call ${PHONE}</a></div></div>
     ${callbackHTML("TMJ / functional consultation","Prefer a call back?","Leave your name and number and we’ll call to schedule your functional consultation.")}
     <p class="disclaimer mt">EMFACE® and HIFES® are registered trademarks of BTL Industries. Individual results vary. Statistics: NIDCR, National Institutes of Health.</p></div></section>`};
 };
@@ -2329,7 +2338,7 @@ function servicePage(k){
   const faqs=[[s.q,s.a],...(s.faqs||[]).filter(f=>f&&f[1])].filter((f,i,a)=>a.findIndex(x=>x[0]===f[0])===i);
   const primary=s.cta==="Call now"?`<a class="btn btn-primary" href="${TEL}">Call ${PHONE}</a><a class="btn btn-ghost" href="${BOOK}" target="_blank" rel="noopener">Book online</a>`:`<a class="btn btn-primary" id="heroBook" href="${BOOK}" target="_blank" rel="noopener">${s.cta||"Book online"}</a><a class="btn btn-ghost" href="${TEL}">Call ${PHONE}</a>`;
   const insP=`<h2>Insurance & financing</h2><p>${OK.insurance?"We’re in-network with Delta Dental Premier and Blue Cross Blue Shield of North Carolina, and we’ll help you use out-of-network benefits too.":"Questions about coverage? Call "+PHONE+" with your insurance information and our insurance coordinator will talk through your benefits before your visit."}${FINANCE()?` Monthly payments are available through ${FINANCE()}.`:""} <a href="#new-patients">See new patient & insurance info</a>.</p>`;
-  return {title:s.title||`${sname(k)} in Cary, NC | Goodall Family Dentistry`, meta:s.meta, crumbs:trail, faq:faqs, service:s,
+  return {title:s.title||`${sname(k)} in Cary, NC | Goodall Family Dentistry`, meta:s.meta, crumbs:trail, faq:faqs, service:s, barLabel:s.barLabel,
   html:`
   <section class="phero"><div class="wrap">${crumbs(trail)}
     <div class="phero-grid"><div>${s.isNew?'<span class="tag">New</span><br>':""}<span class="eyebrow">${s.eyebrow||(p?sname(s.parent):"How we can help")}</span><h1 class="svc-h1">${s.h1}</h1><p class="lead">${s.lead||""}</p>
@@ -2400,6 +2409,23 @@ function curKey(){const p=location.pathname.replace(/\/index\.html$/,"/").replac
 function fixLink(a){const h=a.getAttribute("href");if(h&&h[0]==="#"&&h.length>1){const p=pathFor(h.slice(1));if(p)a.setAttribute("href",p)}}
 function fixLinks(root){if(root.matches&&root.matches('a[href^="#"]'))fixLink(root);root.querySelectorAll&&root.querySelectorAll('a[href^="#"]').forEach(fixLink)}
 let firstRoute=true;
+/* After a page is chosen, close the dropdown. It stays shut until the mouse has moved off
+   that menu item and its dropdown area, so it can't pop back open under a resting mouse. */
+let megaWatch=null;
+function closeMega(){
+  const ae=document.activeElement; if(ae&&ae.closest&&ae.closest("#menu")) ae.blur();
+  document.querySelectorAll("#menu>li").forEach(li=>{ if(li.querySelector(".mega")) li.classList.add("mega-off"); });
+  if(megaWatch) return;
+  megaWatch=e=>{
+    const offs=document.querySelectorAll("#menu>li.mega-off");
+    offs.forEach(li=>{
+      const inside=[li,li.querySelector(".mega")].some(el=>{const r=el.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom+4});
+      if(!inside) li.classList.remove("mega-off");
+    });
+    if(!document.querySelector("#menu>li.mega-off")){document.removeEventListener("mousemove",megaWatch);megaWatch=null;}
+  };
+  document.addEventListener("mousemove",megaWatch,{passive:true});
+}
 function route(){
   // Old "#page" links (bookmarks, shared test links) -> real addresses
   if(location.hash&&curKey()==="home"){const p=pathFor(location.hash.slice(1));if(p)history.replaceState(null,"",p);}
@@ -2415,7 +2441,7 @@ function route(){
   const fi=main.querySelector(".phero .ph img"); if(fi){fi.loading="eager";fi.setAttribute("fetchpriority","high")}
   document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("active",!!(a.dataset.nav===k||(a.dataset.nav==="services"&&SERVICES[k])||(a.dataset.nav==="blog"&&post))));
   const bl=document.querySelector("#actionbar .book .lbl"); if(bl) bl.textContent=pg.barLabel||"Book a Visit";
-  closeDrawer();
+  closeDrawer(); if(!firstRoute) closeMega();
   const anc=key==="smile-plan"?"":location.hash.slice(1), el=anc&&document.getElementById(anc);
   if(el) setTimeout(()=>el.scrollIntoView(),30); else window.scrollTo(0,0);
   wire();
